@@ -49,6 +49,7 @@ def main():
     written = out.read_bytes()
     assert written == data, "written bytes differ from shipped bytes"
     validate(written, "/output/entry.png")       # second pass: written file
+    assert out.stat().st_size == len(data), "output size drifted after write"
     print(f"OK {out} {len(written)} bytes 1024x1024")
 
 if __name__ == "__main__":
