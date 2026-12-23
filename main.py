@@ -43,7 +43,9 @@ def main():
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "entry.png"
-    out.write_bytes(data)
+    tmp = out_dir / ".entry.png.tmp"  # finisher: atomic, no partial reads
+    tmp.write_bytes(data)
+    os.replace(tmp, out)
     written = out.read_bytes()
     assert written == data, "written bytes differ from shipped bytes"
     validate(written, "/output/entry.png")       # second pass: written file
