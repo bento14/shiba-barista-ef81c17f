@@ -28,9 +28,16 @@ def png_size(data):
     if data[:8] != b"\x89PNG\r\n\x1a\n": return None
     return struct.unpack(">II", data[16:24])
 def validate(data, label):
+    # Finisher second pass: name the format explicitly, so a file that is
+    # neither PNG nor JPEG fails here with a clear reason instead of
+    # falling through to a bare dimension mismatch.
     assert 0 < len(data) <= MAX_BYTES, f"{label}: {len(data)} bytes over 1 MiB"
-    dims = png_size(data) or jpeg_size(data)
-    assert dims == (SIZE, SIZE), f"{label}: dims {dims} != 1024x1024"
+    dims = png_size(data)
+    fmt = "PNG"
+    if dims is None:
+        dims, fmt = jpeg_size(data), "JPEG"
+    assert dims is not None, f"{label}: not a whole PNG or JPEG"
+    assert dims == (SIZE, SIZE), f"{label}: {fmt} dims {dims} != 1024x1024"
     return dims
 def main():
     here = Path(__file__).resolve().parent
