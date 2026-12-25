@@ -5,7 +5,8 @@
 ![reward](https://make.fun/badge/u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f/bento14/shiba-barista-ef81c17f/reward.svg)
 
 One original picture of a focused Shiba Inu barista pouring latte art into a
-ceramic cup, for the make.fun competition `u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f`.
+ceramic cup, for the make.fun competition
+[u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f](https://make.fun/bounty/u-anhtan7d123-shiba-barista-latte-art-sprint-ef81c17f).
 
 v2: the dog fills the frame in a plain green apron and cream cafe cap, tongue
 tip out in concentration, eyes locked on the pour, curled tail up. A thin milk
